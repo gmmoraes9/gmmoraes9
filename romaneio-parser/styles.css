@@ -78,7 +78,7 @@ header h1 {
     gap: 10px;
     margin-top: 15px;
     padding: 10px 20px;
-    background: #d5f5e3;
+    background: #dbeafe;
     border-radius: 8px;
     font-weight: 500;
 }
@@ -159,22 +159,6 @@ header h1 {
     text-transform: uppercase;
 }
 
-.card-sal {
-    border-left: 4px solid #27ae60;
-}
-
-.card-sal .card-value {
-    color: #27ae60;
-}
-
-.card-sse {
-    border-left: 4px solid #e67e22;
-}
-
-.card-sse .card-value {
-    color: #e67e22;
-}
-
 /* Action Buttons */
 .actions {
     margin-top: 25px;
@@ -199,16 +183,6 @@ header h1 {
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-.btn-sal {
-    background: #27ae60;
-    color: white;
-}
-
-.btn-sse {
-    background: #e67e22;
-    color: white;
-}
-
 .btn-all {
     background: #2c3e50;
     color: white;
@@ -222,16 +196,6 @@ header h1 {
     border: 3px solid;
 }
 
-.sal-section {
-    border-color: #27ae60;
-    background: #f0fdf4;
-}
-
-.sse-section {
-    border-color: #e67e22;
-    background: #fef9f0;
-}
-
 .section-header {
     display: flex;
     align-items: center;
@@ -242,21 +206,7 @@ header h1 {
     border-bottom: 2px solid;
 }
 
-.sal-header {
-    border-bottom-color: #27ae60;
-}
-
-.sal-header h2 {
-    color: #27ae60;
-    font-size: 1.8rem;
-}
-
-.sse-header {
-    border-bottom-color: #e67e22;
-}
-
-.sse-header h2 {
-    color: #e67e22;
+.section-header h2 {
     font-size: 1.8rem;
 }
 
@@ -266,14 +216,6 @@ header h1 {
     font-weight: 700;
     font-size: 0.95rem;
     color: white;
-}
-
-.sal-badge {
-    background: #27ae60;
-}
-
-.sse-badge {
-    background: #e67e22;
 }
 
 /* QR Code Grid */
@@ -289,21 +231,13 @@ header h1 {
     padding: 15px;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    border: 2px solid transparent;
+    border: 2px solid #e0e0e0;
     transition: all 0.2s ease;
 }
 
 .qr-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 16px rgba(0,0,0,0.1);
-}
-
-.sal-section .qr-card {
-    border-color: #a9dfbf;
-}
-
-.sse-section .qr-card {
-    border-color: #fad7a0;
 }
 
 .qr-card canvas {
@@ -334,23 +268,15 @@ header h1 {
     color: white;
 }
 
-.qr-canalizacao.sal {
-    background: #27ae60;
-}
-
-.qr-canalizacao.sse {
-    background: #e67e22;
-}
-
 /* Section Divider */
 .section-divider {
     text-align: center;
-    padding: 15px;
+    padding: 12px;
     margin: 10px 0;
-    background: #e74c3c;
+    background: #333;
     color: white;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     border-radius: 8px;
     letter-spacing: 1px;
 }
@@ -363,7 +289,6 @@ header h1 {
 
     .upload-section,
     .summary-section,
-    .section-divider,
     header {
         display: none !important;
     }
@@ -384,6 +309,10 @@ header h1 {
         page-break-before: auto;
     }
 
+    .section-divider {
+        page-break-before: always;
+    }
+
     .qr-grid {
         grid-template-columns: repeat(4, 1fr);
         gap: 10px;
@@ -400,12 +329,16 @@ header h1 {
         display: none !important;
     }
 
-    /* Hide section based on print data attribute */
-    body.print-sal .sse-section {
+    /* Hide sections based on print class */
+    body.print-single .canalizacao-section {
         display: none !important;
     }
 
-    body.print-sse .sal-section {
+    body.print-single .canalizacao-section.print-visible {
+        display: block !important;
+    }
+
+    body.print-single .section-divider {
         display: none !important;
     }
 }
