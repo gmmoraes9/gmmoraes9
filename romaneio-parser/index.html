@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor de Romaneios - QR Codes por Canalizacao</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Leitor de Romaneios</h1>
+            <p class="subtitle">Upload do PDF para extrair HUs e gerar QR Codes separados por canalizacao</p>
+        </header>
+
+        <section class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">&#128196;</div>
+                <p class="upload-text">Arraste o PDF aqui ou clique para selecionar</p>
+                <p class="upload-hint">Aceita arquivos .pdf de romaneios</p>
+                <input type="file" id="fileInput" accept=".pdf" hidden>
+            </div>
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <span id="fileName"></span>
+                <button id="clearFile" class="btn-clear" title="Remover arquivo">&#10005;</button>
+            </div>
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <span>Processando PDF...</span>
+            </div>
+        </section>
+
+        <section class="summary-section" id="summarySection" style="display: none;">
+            <h2>Resumo Geral</h2>
+            <div class="summary-cards">
+                <div class="card">
+                    <div class="card-value" id="totalHUs">0</div>
+                    <div class="card-label">Total de HUs</div>
+                </div>
+                <div class="card card-sal">
+                    <div class="card-value" id="totalSAL">0</div>
+                    <div class="card-label">HUs SAL</div>
+                </div>
+                <div class="card card-sse">
+                    <div class="card-value" id="totalSSE">0</div>
+                    <div class="card-label">HUs SSE</div>
+                </div>
+                <div class="card">
+                    <div class="card-value" id="totalPacotesSAL">0</div>
+                    <div class="card-label">Pacotes SAL</div>
+                </div>
+                <div class="card">
+                    <div class="card-value" id="totalPacotesSSE">0</div>
+                    <div class="card-label">Pacotes SSE</div>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="printSAL" class="btn btn-sal">Imprimir SAL</button>
+                <button id="printSSE" class="btn btn-sse">Imprimir SSE</button>
+                <button id="printAll" class="btn btn-all">Imprimir Tudo</button>
+            </div>
+        </section>
+
+        <!-- SAL SECTION - Completely separate -->
+        <section class="canalizacao-section sal-section" id="salSection" style="display: none;">
+            <div class="section-header sal-header">
+                <h2>CANALIZACAO SAL</h2>
+                <span class="badge sal-badge" id="salCount">0 HUs</span>
+            </div>
+            <div class="qr-grid" id="salGrid">
+            </div>
+        </section>
+
+        <!-- DIVIDER -->
+        <div class="section-divider" id="sectionDivider" style="display: none;">
+            <span>&#9888; ACIMA: SAL &mdash; ABAIXO: SSE &#9888;</span>
+        </div>
+
+        <!-- SSE SECTION - Completely separate -->
+        <section class="canalizacao-section sse-section" id="sseSection" style="display: none;">
+            <div class="section-header sse-header">
+                <h2>CANALIZACAO SSE</h2>
+                <span class="badge sse-badge" id="sseCount">0 HUs</span>
+            </div>
+            <div class="qr-grid" id="sseGrid">
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
