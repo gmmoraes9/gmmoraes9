@@ -10,6 +10,9 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 const CANALIZACAO_COLORS = {
     'SAL': { main: '#1a56db', light: '#eff6ff', border: '#93c5fd', name: 'SAL' },
     'SSE': { main: '#dc2626', light: '#fef2f2', border: '#fca5a5', name: 'SSE' },
+    'JPA': { main: '#7c3aed', light: '#f5f3ff', border: '#c4b5fd', name: 'JPA' },
+    'SNR': { main: '#059669', light: '#ecfdf5', border: '#6ee7b7', name: 'SNR' },
+    'PRN': { main: '#d97706', light: '#fffbeb', border: '#fcd34d', name: 'PRN' },
 };
 
 // Extra colors for additional canalizations (auto-assigned)
@@ -146,8 +149,10 @@ function parseRomaneios(pagesText) {
         const inicioMatch = pageText.match(/In[ií]cio:\s*(\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}:\d{2})/i);
         const horario = inicioMatch ? inicioMatch[1] : '';
 
-        // Generic canalization pattern - captures any code like XXX1_A, XXX1_B, etc.
-        const containerPattern = /(\d{13,19})\s*(?:\[master\])?\s+(\d+)\s+([A-Z]{2,10}\d*_[A-Z0-9])/gi;
+        // Generic canalization pattern - captures any canalization format:
+        // Examples: SAL1_A, SSE1_A, JPA1_B, SNR1_A, PRN2_C, or even SAL_A, JPA_B
+        // Pattern: container_number [master]? quantity canalization_code
+        const containerPattern = /(\d{13,19})\s*(?:\[master\])?\s+(\d+)\s+([A-Z]{2,10}\d*_[A-Z0-9]+)/gi;
         let match;
 
         while ((match = containerPattern.exec(pageText)) !== null) {
@@ -155,7 +160,7 @@ function parseRomaneios(pagesText) {
             const pacotes = parseInt(match[2]);
             const canalizacao = match[3].toUpperCase();
 
-            // Extract the base canalization name (e.g., SAL from SAL1_A, SSE from SSE1_A)
+            // Extract the base canalization name (e.g., SAL from SAL1_A, JPA from JPA1_B)
             const baseMatch = canalizacao.match(/^([A-Z]+)/);
             const canalizacaoKey = baseMatch ? baseMatch[1] : canalizacao;
 
@@ -396,9 +401,10 @@ function resetAll() {
     parsedData = {};
     extraColorIndex = 0;
 
-    // Reset dynamic colors (keep SAL and SSE)
+    // Reset dynamic colors (keep predefined ones)
+    const predefined = ['SAL', 'SSE', 'JPA', 'SNR', 'PRN'];
     for (const key of Object.keys(CANALIZACAO_COLORS)) {
-        if (key !== 'SAL' && key !== 'SSE') {
+        if (!predefined.includes(key)) {
             delete CANALIZACAO_COLORS[key];
         }
     }
