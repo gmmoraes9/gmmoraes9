@@ -165,7 +165,7 @@ function parseRomaneios(pagesText) {
     return result;
 }
 
-async function displayResults() {
+function displayResults() {
     const salCount = parsedData.sal.length;
     const sseCount = parsedData.sse.length;
     const totalHUs = salCount + sseCount;
@@ -186,7 +186,7 @@ async function displayResults() {
 
     if (salCount > 0) {
         salSection.style.display = 'block';
-        await renderQRCards(parsedData.sal, salGrid, 'sal');
+        renderQRCards(parsedData.sal, salGrid, 'sal');
     }
 
     if (salCount > 0 && sseCount > 0) {
@@ -195,19 +195,39 @@ async function displayResults() {
 
     if (sseCount > 0) {
         sseSection.style.display = 'block';
-        await renderQRCards(parsedData.sse, sseGrid, 'sse');
+        renderQRCards(parsedData.sse, sseGrid, 'sse');
     }
 }
 
-async function renderQRCards(items, container, type) {
+function renderQRCards(items, container, type) {
     container.innerHTML = '';
 
     for (const item of items) {
         const card = document.createElement('div');
         card.className = 'qr-card';
 
+        // Create canvas for QR code
         const canvas = document.createElement('canvas');
         card.appendChild(canvas);
+
+        // Generate QR Code using QRious
+        try {
+            new QRious({
+                element: canvas,
+                value: item.hu,
+                size: 180,
+                foreground: type === 'sal' ? '#1a7a3a' : '#c0560a',
+                background: '#ffffff',
+                level: 'M'
+            });
+        } catch (err) {
+            console.error('Erro ao gerar QR Code:', err);
+            canvas.style.display = 'none';
+            const errorMsg = document.createElement('div');
+            errorMsg.textContent = 'Erro no QR';
+            errorMsg.style.color = '#e74c3c';
+            card.appendChild(errorMsg);
+        }
 
         const huLabel = document.createElement('div');
         huLabel.className = 'qr-hu-number';
@@ -225,25 +245,6 @@ async function renderQRCards(items, container, type) {
         card.appendChild(canalizacaoLabel);
 
         container.appendChild(card);
-
-        // Generate QR Code
-        try {
-            await QRCode.toCanvas(canvas, item.hu, {
-                width: 180,
-                margin: 2,
-                color: {
-                    dark: type === 'sal' ? '#1a7a3a' : '#c0560a',
-                    light: '#ffffff'
-                }
-            });
-        } catch (err) {
-            console.error('Erro ao gerar QR Code:', err);
-            canvas.style.display = 'none';
-            const errorMsg = document.createElement('div');
-            errorMsg.textContent = 'Erro no QR';
-            errorMsg.style.color = '#e74c3c';
-            card.insertBefore(errorMsg, huLabel);
-        }
     }
 }
 
